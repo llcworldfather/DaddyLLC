@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Image Upload</title>
+</head>
+<body>
+    <h2>创建测试图片</h2>
+    <canvas id="testCanvas" width="800" height="600" style="border: 1px solid #ccc;"></canvas>
+    <br><br>
+    <button onclick="uploadTestImage()">上传测试图片到主应用</button>
+
+    <script>
+        const canvas = document.getElementById('testCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // 绘制测试图片
+        const gradient = ctx.createLinearGradient(0, 0, 800, 600);
+        gradient.addColorStop(0, '#4F46E5');
+        gradient.addColorStop(1, '#7C3AED');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 800, 600);
+
+        // 添加图形
+        ctx.fillStyle = '#FBBF24';
+        ctx.beginPath();
+        ctx.arc(200, 150, 60, 0, 2 * Math.PI);
+        ctx.fill();
+
+        ctx.fillStyle = '#10B981';
+        ctx.fillRect(500, 100, 200, 100);
+
+        // 添加文字
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 48px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('原图效果', 400, 300);
+
+        ctx.font = '24px Arial';
+        ctx.fillText('拖动滑块查看对比', 400, 350);
+
+        // 添加网格
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = 2;
+        for (let i = 0; i <= 800; i += 100) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i, 600);
+            ctx.stroke();
+        }
+        for (let i = 0; i <= 600; i += 100) {
+            ctx.beginPath();
+            ctx.moveTo(0, i);
+            ctx.lineTo(800, i);
+            ctx.stroke();
+        }
+
+        function uploadTestImage() {
+            canvas.toBlob((blob) => {
+                const file = new File([blob], 'test-image.png', { type: 'image/png' });
+
+                // 在新窗口中打开主应用
+                const mainWindow = window.open('http://localhost:3000', 'main-app');
+
+                setTimeout(() => {
+                    if (mainWindow && mainWindow.app) {
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(file);
+                        const fileInput = mainWindow.document.querySelector('input[type="file"]');
+
+                        if (fileInput) {
+                            fileInput.files = dataTransfer;
+                            fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+                            console.log('Test image uploaded to main app');
+                        }
+                    }
+                }, 1000);
+            });
+        }
+    </script>
+</body>
+</html>

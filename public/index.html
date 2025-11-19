@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片压缩工具 - AI驱动的智能压缩</title>
+
+    <!-- Tailwind CSS (for development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="modern-styles.css">
+</head>
+<html class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>现代图片压缩工具</title>
+
+    <!-- External CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#6366f1',
+                        'secondary': '#8b5cf6'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="modern-styles.css">
+</head>
+<body class="min-h-screen">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 bg-gradient-to-br from-slate-800/40 via-purple-900/30 to-slate-800/40 z-0"></div>
+    <div class="fixed inset-0">
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-yellow-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="relative z-10 bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-compress text-white"></i>
+                    </div>
+                    <span class="text-white font-bold text-xl">ImageCompressor Pro</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Hero Section -->
+        <section class="text-center mb-16" data-aos="fade-up">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+                智能<span class="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">图片压缩</span>工具
+            </h1>
+            <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                基于AI算法的智能压缩技术，在保持图片质量的同时大幅减少文件大小
+                <br>
+                <span class="text-blue-400">支持批量处理 · 实时预览 · 多种格式</span>
+            </p>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
+                    <div class="text-3xl font-bold text-white mb-2">95%+</div>
+                    <div class="text-gray-200 font-medium">压缩效率</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
+                    <div class="text-3xl font-bold text-white mb-2">10+</div>
+                    <div class="text-gray-200 font-medium">支持格式</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
+                    <div class="text-3xl font-bold text-white mb-2">∞</div>
+                    <div class="text-gray-200 font-medium">文件数量</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="mb-16" data-aos="fade-up" data-aos-delay="100">
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
+                <h2 class="text-2xl font-bold text-white mb-6 text-center">
+                    <i class="fas fa-cloud-upload-alt mr-2"></i>
+                    上传图片文件
+                </h2>
+
+                <div id="uploadArea" class="border-2 border-dashed border-purple-400/50 rounded-2xl p-12 text-center transition-all duration-300 hover:border-purple-400 hover:bg-purple-900/20 cursor-pointer group">
+                    <div class="flex flex-col items-center space-y-4">
+                        <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-cloud-upload-alt text-white text-3xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xl text-white font-semibold mb-2">
+                                点击选择文件或拖拽到此处
+                            </p>
+                            <p class="text-gray-200 font-medium">
+                                支持 JPG、PNG、WebP、GIF、BMP、TIFF 格式
+                            </p>
+                            <p class="text-sm text-blue-400 mt-2 font-medium">
+                                <i class="fas fa-info-circle mr-1"></i>
+                                支持批量上传，可同时处理多个文件
+                            </p>
+                        </div>
+                        <input type="file" id="fileInput" multiple accept="image/*" class="hidden">
+                    </div>
+                </div>
+        </section>
+
+        <!-- Image Editor Section -->
+        <section class="mb-16 hidden" id="imageEditorSection" data-aos="fade-up" data-aos-delay="150">
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
+                <h2 class="text-2xl font-bold text-white mb-6 text-center">
+                    <i class="fas fa-magic mr-2"></i>
+                    图像编辑工具
+                </h2>
+
+                <div id="editorContainer">
+                    <!-- 图片预览区域 -->
+                    <div class="mb-8">
+                        <!-- 单一画布模式 -->
+                        <div class="flex justify-center items-center">
+                            <div id="imageContainer" class="relative cursor-pointer select-none">
+                                <!-- 修改后图片层（默认显示） -->
+                                <canvas id="imageCanvas" class="max-w-full h-auto rounded-lg shadow-2xl border border-white/20"></canvas>
+
+                                <!-- 原图层（点击时显示） -->
+                                <canvas id="originalCanvas" class="absolute top-0 left-0 max-w-full h-auto rounded-lg opacity-0 transition-opacity duration-300 pointer-events-none"></canvas>
+
+                                <!-- 点击提示 -->
+                                <div id="clickHint" class="absolute top-4 left-4 bg-gradient-to-r from-blue-600/70 to-purple-600/70 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full opacity-60 transition-opacity duration-300 border border-white/20">
+                                    <i class="fas fa-hand-pointer mr-1"></i>点击查看原图
+                                </div>
+
+                                <!-- 状态指示器 -->
+                                <div id="statusIndicator" class="absolute bottom-4 right-4 bg-gradient-to-r from-emerald-600/70 to-teal-600/70 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full opacity-60 transition-opacity duration-300 border border-white/20">
+                                    <i class="fas fa-image mr-1"></i><span id="statusText">修改后</span>
+                                </div>
+
+                                <!-- 图片信息 -->
+                                <div id="imageInfo" class="absolute bottom-2 left-2 bg-gradient-to-r from-slate-700/80 to-gray-800/80 backdrop-blur-sm text-white text-xs px-2 py-1 rounded border border-gray-600/50">
+                                    <!-- 图片信息将显示在这里 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 操作说明 -->
+                        <div class="text-center mt-4 text-white/60 text-sm">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            点击图片查看原图，再次点击恢复修改后的效果
+                        </div>
+                    </div>
+
+                    <!-- 编辑工具标签页 -->
+                    <div class="editor-tabs mb-8">
+                        <div class="flex justify-center items-center bg-white/5 rounded-2xl p-2 border border-white/10">
+                            <button class="tab-btn active group" data-tab="adjust" title="调整图片的亮度、对比度、饱和度等">
+                                <div class="flex flex-col items-center p-4 rounded-xl transition-all duration-300">
+                                    <div class="w-12 h-12 mb-2 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-blue-600 group-hover:from-blue-600 group-hover:to-blue-700 shadow-lg transition-all duration-300 group-hover:scale-110">
+                                        <i class="fas fa-sliders-h text-white text-xl"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">调整</span>
+                                </div>
+                            </button>
+                            <button class="tab-btn group" data-tab="filters" title="为图片添加滤镜效果">
+                                <div class="flex flex-col items-center p-4 rounded-xl transition-all duration-300">
+                                    <div class="w-12 h-12 mb-2 rounded-full flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-600 group-hover:from-purple-600 group-hover:to-pink-700 shadow-lg transition-all duration-300 group-hover:scale-110">
+                                        <i class="fas fa-palette text-white text-xl"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">滤镜</span>
+                                </div>
+                            </button>
+                            <button class="tab-btn group" data-tab="transform" title="裁剪、旋转和翻转图片">
+                                <div class="flex flex-col items-center p-4 rounded-xl transition-all duration-300">
+                                    <div class="w-12 h-12 mb-2 rounded-full flex items-center justify-center bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 group-hover:from-indigo-600 group-hover:via-purple-600 group-hover:to-pink-600 shadow-lg transition-all duration-300 group-hover:scale-110">
+                                        <i class="fas fa-crop text-white text-xl"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">变换</span>
+                                </div>
+                            </button>
+                            <button class="tab-btn group" data-tab="watermark" title="添加文字或图片水印">
+                                <div class="flex flex-col items-center p-4 rounded-xl transition-all duration-300">
+                                    <div class="w-12 h-12 mb-2 rounded-full flex items-center justify-center bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 group-hover:from-cyan-600 group-hover:via-teal-600 group-hover:to-emerald-600 shadow-lg transition-all duration-300 group-hover:scale-110">
+                                        <i class="fas fa-stamp text-white text-xl"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">水印</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 编辑面板 -->
+                    <div class="editor-panels">
+                        <!-- 调整面板 -->
+                        <div id="adjustPanel" class="editor-panel active">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                <!-- 亮度调整 -->
+                                <div class="adjustment-control">
+                                    <label class="control-label">
+                                        <i class="fas fa-sun mr-2"></i>亮度
+                                        <span id="brightnessValue" class="text-white font-bold">0</span>
+                                    </label>
+                                    <input type="range" id="brightnessSlider" min="-100" max="100" value="0" class="adjustment-slider">
+                                </div>
+
+                                <!-- 对比度调整 -->
+                                <div class="adjustment-control">
+                                    <label class="control-label">
+                                        <i class="fas fa-adjust mr-2"></i>对比度
+                                        <span id="contrastValue" class="text-white font-bold">0</span>
+                                    </label>
+                                    <input type="range" id="contrastSlider" min="-100" max="100" value="0" class="adjustment-slider">
+                                </div>
+
+                                <!-- 饱和度调整 -->
+                                <div class="adjustment-control">
+                                    <label class="control-label">
+                                        <i class="fas fa-tint mr-2"></i>饱和度
+                                        <span id="saturationValue" class="text-white font-bold">0</span>
+                                    </label>
+                                    <input type="range" id="saturationSlider" min="-100" max="100" value="0" class="adjustment-slider">
+                                </div>
+
+                                <!-- 色相调整 -->
+                                <div class="adjustment-control">
+                                    <label class="control-label">
+                                        <i class="fas fa-circle-half-stroke mr-2"></i>色相
+                                        <span id="hueValue" class="text-white font-bold">0°</span>
+                                    </label>
+                                    <input type="range" id="hueSlider" min="0" max="360" value="0" class="adjustment-slider">
+                                </div>
+                            </div>
+
+                            <!-- 智能优化和重置按钮 -->
+                            <div class="text-center mt-6">
+                                <div class="flex justify-center gap-4">
+                                    <!-- 重置参数按钮 -->
+                                    <button id="resetAdjustmentsBtn" class="px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105">
+                                        <i class="fas fa-undo mr-2"></i>重置参数
+                                    </button>
+                                    <!-- 智能优化按钮 -->
+                                    <button id="autoEnhanceBtn" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-105">
+                                        <i class="fas fa-wand-magic-sparkles mr-2"></i>智能优化
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 滤镜面板 -->
+                        <div id="filtersPanel" class="editor-panel">
+                            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                <button class="filter-btn" data-filter="none">
+                                    <div class="filter-preview filter-none">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                    <span>原图</span>
+                                </button>
+                                <button class="filter-btn" data-filter="grayscale">
+                                    <div class="filter-preview filter-grayscale">
+                                        <i class="fas fa-adjust"></i>
+                                    </div>
+                                    <span>黑白</span>
+                                </button>
+                                <button class="filter-btn" data-filter="sepia">
+                                    <div class="filter-preview filter-sepia">
+                                        <i class="fas fa-film"></i>
+                                    </div>
+                                    <span>复古</span>
+                                </button>
+                                <button class="filter-btn" data-filter="vintage">
+                                    <div class="filter-preview filter-vintage">
+                                        <i class="fas fa-camera-retro"></i>
+                                    </div>
+                                    <span>怀旧</span>
+                                </button>
+                                <button class="filter-btn" data-filter="cold">
+                                    <div class="filter-preview filter-cold">
+                                        <i class="fas fa-snowflake"></i>
+                                    </div>
+                                    <span>冷色调</span>
+                                </button>
+                                <button class="filter-btn" data-filter="warm">
+                                    <div class="filter-preview filter-warm">
+                                        <i class="fas fa-sun"></i>
+                                    </div>
+                                    <span>暖色调</span>
+                                </button>
+                                <button class="filter-btn" data-filter="vivid">
+                                    <div class="filter-preview filter-vivid">
+                                        <i class="fas fa-palette"></i>
+                                    </div>
+                                    <span>鲜艳</span>
+                                </button>
+                                <button class="filter-btn" data-filter="dramatic">
+                                    <div class="filter-preview filter-dramatic">
+                                        <i class="fas fa-theater-masks"></i>
+                                    </div>
+                                    <span>戏剧</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 变换面板 -->
+                        <div id="transformPanel" class="editor-panel">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <!-- 裁剪工具 -->
+                                <div class="transform-section">
+                                    <h4 class="text-lg font-semibold text-white mb-4">
+                                        <i class="fas fa-crop-alt mr-2"></i>裁剪
+                                    </h4>
+                                    <div class="space-y-4">
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="text-sm text-gray-300">宽度</label>
+                                                <input type="number" id="cropWidth" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white" placeholder="自动">
+                                            </div>
+                                            <div>
+                                                <label class="text-sm text-gray-300">高度</label>
+                                                <input type="number" id="cropHeight" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white" placeholder="自动">
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="text-sm text-gray-300">X 位置</label>
+                                                <input type="number" id="cropX" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white" value="0">
+                                            </div>
+                                            <div>
+                                                <label class="text-sm text-gray-300">Y 位置</label>
+                                                <input type="number" id="cropY" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white" value="0">
+                                            </div>
+                                        </div>
+
+                                        <!-- 可视化裁剪框 -->
+                                        <div class="crop-preview-container mt-4">
+                                            <div class="relative inline-block">
+                                                <canvas id="cropPreviewCanvas" class="max-w-full h-auto border border-white/20 rounded-lg"></canvas>
+                                                <div id="cropBox" class="absolute border-2 border-blue-500 bg-blue-500/10 cursor-move hidden">
+                                                    <!-- 调整大小的控制点 -->
+                                                    <div class="handle handle-nw absolute top-0 left-0 w-3 h-3 bg-blue-500 rounded-full cursor-nw-resize" data-handle="nw"></div>
+                                                    <div class="handle handle-n absolute top-1/2 left-0 w-3 h-3 bg-blue-500 rounded-full cursor-n-resize" data-handle="n"></div>
+                                                    <div class="handle handle-ne absolute top-0 right-0 w-3 h-3 bg-blue-500 rounded-full cursor-ne-resize" data-handle="ne"></div>
+                                                    <div class="handle handle-e absolute top-1/2 right-0 w-3 h-3 bg-blue-500 rounded-full cursor-e-resize" data-handle="e"></div>
+                                                    <div class="handle handle-se absolute bottom-0 right-0 w-3 h-3 bg-blue-500 rounded-full cursor-se-resize" data-handle="se"></div>
+                                                    <div class="handle handle-s absolute bottom-1/2 left-0 w-3 h-3 bg-blue-500 rounded-full cursor-s-resize" data-handle="s"></div>
+                                                    <div class="handle handle-sw absolute bottom-0 left-0 w-3 h-3 bg-blue-500 rounded-full cursor-sw-resize" data-handle="sw"></div>
+                                                    <div class="handle handle-w absolute top-1/2 left-0 w-3 h-3 bg-blue-500 rounded-full cursor-w-resize" data-handle="w"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <button class="aspect-ratio-btn" data-ratio="1:1">1:1</button>
+                                            <button class="aspect-ratio-btn" data-ratio="4:3">4:3</button>
+                                            <button class="aspect-ratio-btn" data-ratio="3:2">3:2</button>
+                                            <button class="aspect-ratio-btn" data-ratio="16:9">16:9</button>
+                                            <button class="aspect-ratio-btn" data-ratio="9:16">9:16</button>
+                                            <button class="aspect-ratio-btn" data-ratio="4:5">4:5</button>
+                                        </div>
+                                        <div class="flex justify-center gap-4 mt-4">
+                                            <button id="applyCropBtn" class="px-6 py-2 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                                <i class="fas fa-crop mr-2"></i>应用裁剪
+                                            </button>
+                                            <button id="resetCropBtn" class="px-6 py-2 bg-gradient-to-r from-rose-500 to-pink-600 text-white rounded-lg hover:from-rose-600 hover:to-pink-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                                <i class="fas fa-undo mr-2"></i>变换重置
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 旋转翻转 -->
+                                <div class="transform-section">
+                                    <h4 class="text-lg font-semibold text-white mb-4">
+                                        <i class="fas fa-sync-alt mr-2"></i>旋转与翻转
+                                    </h4>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="text-sm text-gray-300">旋转角度</label>
+                                            <div class="flex items-center gap-2">
+                                                <input type="range" id="rotationSlider" min="-180" max="180" value="0" class="flex-1">
+                                                <span id="rotationValue" class="text-white w-12 text-center">0°</span>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button id="rotateLeftBtn" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg hover:from-amber-600 hover:to-orange-700 transition-all duration-300 transform hover:scale-105 shadow-md">
+                                                <i class="fas fa-undo mr-2"></i>左旋转90°
+                                            </button>
+                                            <button id="rotateRightBtn" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg hover:from-amber-600 hover:to-orange-700 transition-all duration-300 transform hover:scale-105 shadow-md">
+                                                <i class="fas fa-redo mr-2"></i>右旋转90°
+                                            </button>
+                                            <button id="flipHorizontalBtn" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg hover:from-teal-600 hover:to-cyan-700 transition-all duration-300 transform hover:scale-105 shadow-md">
+                                                <i class="fas fa-arrows-alt-h mr-2"></i>水平翻转
+                                            </button>
+                                            <button id="flipVerticalBtn" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg hover:from-teal-600 hover:to-cyan-700 transition-all duration-300 transform hover:scale-105 shadow-md">
+                                                <i class="fas fa-arrows-alt-v mr-2"></i>垂直翻转
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 水印面板 -->
+                        <div id="watermarkPanel" class="editor-panel">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <!-- 文字水印 -->
+                                <div class="watermark-section">
+                                    <h4 class="text-lg font-semibold text-white mb-4">
+                                        <i class="fas fa-font mr-2"></i>文字水印
+                                    </h4>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="text-sm text-gray-300">水印文字</label>
+                                            <input type="text" id="watermarkText" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white" placeholder="输入水印文字">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="text-sm text-gray-300">字体大小</label>
+                                                <input type="number" id="fontSize" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white" value="24" min="12" max="120">
+                                            </div>
+                                            <div>
+                                                <label class="text-sm text-gray-300">透明度</label>
+                                                <input type="range" id="textOpacity" min="0" max="100" value="70" class="w-full">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="text-sm text-gray-300">颜色</label>
+                                            <div class="flex gap-2">
+                                                <input type="color" id="textColor" value="#ffffff" class="w-16 h-10 bg-white/10 border border-white/20 rounded">
+                                                <div class="flex gap-1">
+                                                    <button class="color-preset" data-color="#ffffff" style="background-color: #ffffff"></button>
+                                                    <button class="color-preset" data-color="#ffffff" style="background-color: #ffffff; border: 1px solid #ccc;"></button>
+                                                    <button class="color-preset" data-color="#ff0000" style="background-color: #ff0000"></button>
+                                                    <button class="color-preset" data-color="#00ff00" style="background-color: #00ff00"></button>
+                                                    <button class="color-preset" data-color="#0000ff" style="background-color: #0000ff"></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="text-sm text-gray-300">位置选择方式</label>
+                                            <div class="flex gap-2 mb-3">
+                                                <button id="textWatermarkManualBtn" class="watermark-mode-btn flex-1 px-3 py-2 text-white rounded-lg transition-all duration-300 text-sm shadow-md" data-mode="manual" data-watermark-type="text">
+                                                    <i class="fas fa-hand-pointer mr-1"></i>手动选择
+                                                </button>
+                                                <button id="textWatermarkPresetBtn" class="watermark-mode-btn active flex-1 px-3 py-2 text-white rounded-lg transition-all duration-300 text-sm shadow-md" data-mode="preset" data-watermark-type="text">
+                                                    <i class="fas fa-th mr-1"></i>预设位置
+                                                </button>
+                                            </div>
+
+                                            <!-- 手动选择状态 -->
+                                            <div id="textWatermarkManualStatus" class="hidden mb-3 p-2 bg-blue-500/20 border border-blue-500/50 rounded-lg text-sm text-blue-200">
+                                                <i class="fas fa-info-circle mr-1"></i>点击图片画布选择文字水印位置
+                                            </div>
+
+                                            <!-- 预设位置按钮 -->
+                                            <div id="textWatermarkPresetButtons" class="grid grid-cols-3 gap-2">
+                                                <button class="text-watermark-position-btn" data-position="top-left">↖</button>
+                                                <button class="text-watermark-position-btn" data-position="top-center">↑</button>
+                                                <button class="text-watermark-position-btn" data-position="top-right">↗</button>
+                                                <button class="text-watermark-position-btn" data-position="center-left">←</button>
+                                                <button class="text-watermark-position-btn active" data-position="center">●</button>
+                                                <button class="text-watermark-position-btn" data-position="center-right">→</button>
+                                                <button class="text-watermark-position-btn" data-position="bottom-left">↙</button>
+                                                <button class="text-watermark-position-btn" data-position="bottom-center">↓</button>
+                                                <button class="text-watermark-position-btn" data-position="bottom-right">↘</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 图片水印 -->
+                                <div class="watermark-section">
+                                    <h4 class="text-lg font-semibold text-white mb-4">
+                                        <i class="fas fa-image mr-2"></i>图片水印
+                                    </h4>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="text-sm text-gray-300">选择图片</label>
+                                            <input type="file" id="watermarkImage" accept="image/*" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="text-sm text-gray-300">缩放比例</label>
+                                                <input type="range" id="watermarkScale" min="5" max="200" value="20" class="w-full">
+                                                <span id="watermarkScaleValue" class="text-xs text-white font-bold">20%</span>
+                                            </div>
+                                            <div>
+                                                <label class="text-sm text-gray-300">透明度</label>
+                                                <input type="range" id="imageOpacity" min="0" max="100" value="80" class="w-full">
+                                                <span id="imageOpacityValue" class="text-xs text-white font-bold">80%</span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="text-sm text-gray-300">位置选择方式</label>
+                                            <div class="flex gap-2 mb-3">
+                                                <button id="imageWatermarkManualBtn" class="watermark-mode-btn flex-1 px-3 py-2 text-white rounded-lg transition-all duration-300 text-sm shadow-md" data-mode="manual" data-watermark-type="image">
+                                                    <i class="fas fa-hand-pointer mr-1"></i>手动选择
+                                                </button>
+                                                <button id="imageWatermarkPresetBtn" class="watermark-mode-btn active flex-1 px-3 py-2 text-white rounded-lg transition-all duration-300 text-sm shadow-md" data-mode="preset" data-watermark-type="image">
+                                                    <i class="fas fa-th mr-1"></i>预设位置
+                                                </button>
+                                            </div>
+
+                                            <!-- 手动选择状态 -->
+                                            <div id="imageWatermarkManualStatus" class="hidden mb-3 p-2 bg-blue-500/20 border border-blue-500/50 rounded-lg text-sm text-blue-200">
+                                                <i class="fas fa-info-circle mr-1"></i>点击图片画布选择图片水印位置
+                                            </div>
+
+                                            <!-- 预设位置按钮 -->
+                                            <div id="imageWatermarkPresetButtons" class="grid grid-cols-3 gap-2">
+                                                <button class="image-watermark-position-btn" data-position="top-left">↖</button>
+                                                <button class="image-watermark-position-btn" data-position="top-center">↑</button>
+                                                <button class="image-watermark-position-btn" data-position="top-right">↗</button>
+                                                <button class="image-watermark-position-btn" data-position="center-left">←</button>
+                                                <button class="image-watermark-position-btn active" data-position="center">●</button>
+                                                <button class="image-watermark-position-btn" data-position="center-right">→</button>
+                                                <button class="image-watermark-position-btn" data-position="bottom-left">↙</button>
+                                                <button class="image-watermark-position-btn" data-position="bottom-center">↓</button>
+                                                <button class="image-watermark-position-btn" data-position="bottom-right">↘</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 应用水印按钮 -->
+                            <div class="text-center mt-6">
+                                <button id="applyWatermarkBtn" class="px-6 py-3 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 text-white rounded-xl hover:from-emerald-600 hover:via-teal-600 hover:to-cyan-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                    <i class="fas fa-stamp mr-2"></i>确认并应用水印
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="flex justify-center items-center gap-4 mt-8 pt-6 border-t border-white/20">
+                        <button id="resetImageBtn" class="px-6 py-3 bg-gray-500 text-white rounded-xl hover:bg-gray-600 transition-all duration-300">
+                            <i class="fas fa-undo mr-2"></i>重置
+                        </button>
+                        <button id="applyChangesBtn" class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            <i class="fas fa-check mr-2"></i>应用更改
+                        </button>
+                        <button id="closeEditorBtn" class="px-6 py-3 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-all duration-300">
+                            <i class="fas fa-times mr-2"></i>关闭编辑器
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compression Settings -->
+        <section class="mb-16" data-aos="fade-up" data-aos-delay="200">
+            <div class="max-w-7xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md rounded-3xl shadow-2xl p-10 border border-white/20 relative overflow-hidden">
+                    <!-- 背景装饰 -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-500/20 via-pink-500/10 to-indigo-500/20 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-br from-blue-500/15 via-cyan-500/10 to-teal-500/15 rounded-full blur-2xl"></div>
+
+                    <!-- Header inside glass container -->
+                    <div class="relative z-10 text-center mb-12">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-3xl mb-8 shadow-2xl transform hover:scale-105 transition-all duration-300 relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <i class="fas fa-cog text-white text-3xl relative z-10 group-hover:rotate-12 transition-transform duration-300"></i>
+                          </div>
+                        <h2 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 mb-4">
+                            压缩设置中心
+                        </h2>
+                        <p class="text-gray-200 text-xl font-medium">专业级图像优化配置，让每张图片都达到最佳状态</p>
+                    </div>
+
+                    <div class="relative z-10 grid lg:grid-cols-3 gap-10">
+                        <!-- Quality Settings - Remove individual card background -->
+                        <div>
+                            <div class="flex items-center mb-8">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-gem text-white text-3xl flex items-center justify-center"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white">图像质量</h3>
+                            </div>
+
+                                <!-- Modern Quality Presets - True Radio Buttons - Horizontal Layout -->
+                                <div class="quality-options-horizontal">
+                                    <label class="quality-radio-option active">
+                                        <input type="radio" name="quality" value="90" checked class="hidden">
+                                        <div class="radio-content">
+                                            <div class="radio-indicator" style="position: absolute; left: 20px; top: 60% !important; transform: translateY(-50%) !important; margin-top: 0 !important; align-self: flex-start !important;">
+                                                <div class="radio-dot"></div>
+                                            </div>
+                                            <div class="quality-option">
+                                                <div class="quality-icon premium">
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <div class="quality-text">
+                                                    <div class="quality-title">极高质量</div>
+                                                    <div class="quality-desc">保留画面细节，适合专业用途</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <label class="quality-radio-option">
+                                        <input type="radio" name="quality" value="70" class="hidden">
+                                        <div class="radio-content">
+                                            <div class="radio-indicator" style="position: absolute; left: 20px; top: 60% !important; transform: translateY(-50%) !important; margin-top: 0 !important; align-self: flex-start !important;">
+                                                <div class="radio-dot"></div>
+                                            </div>
+                                            <div class="quality-option">
+                                                <div class="quality-icon balanced">
+                                                    <i class="fas fa-balance-scale"></i>
+                                                </div>
+                                                <div class="quality-text">
+                                                    <div class="quality-title">智能平衡</div>
+                                                    <div class="quality-desc">自动优化，画质与体积完美平衡</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <label class="quality-radio-option">
+                                        <input type="radio" name="quality" value="50" class="hidden">
+                                        <div class="radio-content">
+                                            <div class="radio-indicator" style="position: absolute; left: 20px; top: 60% !important; transform: translateY(-50%) !important; margin-top: 0 !important; align-self: flex-start !important;">
+                                                <div class="radio-dot"></div>
+                                            </div>
+                                            <div class="quality-option">
+                                                <div class="quality-icon compressed">
+                                                    <i class="fas fa-compress"></i>
+                                                </div>
+                                                <div class="quality-text">
+                                                    <div class="quality-title">极速压缩</div>
+                                                    <div class="quality-desc">最大化减小文件，适合网络传输</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <!-- 适当增加间隔 -->
+                                <div class="mb-8"></div>
+
+                                <!-- Advanced Slider -->
+                                <div class="mt-8">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <span class="text-white font-bold text-base flex items-center">
+                                            <i class="fas fa-sliders-h mr-2 text-blue-400"></i>
+                                            精确调节
+                                        </span>
+                                        <span id="qualityValue" class="px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-full text-sm font-bold shadow-lg">
+                                            90%
+                                        </span>
+                                    </div>
+                                    <div class="relative h-8 bg-white/20 rounded-full overflow-hidden shadow-inner backdrop-blur-sm">
+                                        <div id="qualitySliderFill" class="absolute left-0 top-0 h-full bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 rounded-full transition-all duration-500 shadow-lg" style="width: 90%">
+                                            <div class="absolute right-2 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-white rounded-full shadow-xl border-2 border-indigo-500"></div>
+                                        </div>
+                                        <input type="range" id="qualityRange" min="10" max="100" value="90"
+                                               class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20">
+                                    </div>
+                                    <div class="flex justify-between text-xs text-gray-300 mt-3 font-medium">
+                                        <span class="flex items-center">
+                                            <i class="fas fa-compress mr-1 text-purple-400"></i>
+                                            小文件
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-image mr-1 text-emerald-400"></i>
+                                            高画质
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 增加输出格式区块的上边距 -->
+                        <div class="mt-12"></div>
+
+                        <!-- Format Settings - Remove individual card background -->
+                        <div>
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-file-image text-white text-3xl flex items-center justify-center"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white">输出格式</h3>
+                            </div>
+
+                            <div class="mt-1">
+                                <select id="formatSelect" class="modern-select-dropdown">
+                                    <option value="auto" selected>智能选择 - AI自动选择最优格式</option>
+                                    <option value="jpeg">JPEG - 照片压缩，体积小画质优</option>
+                                    <option value="png">PNG - 支持透明，无损压缩</option>
+                                    <option value="webp">WebP - 新一代Web图片格式</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 拉大输出格式间隔 -->
+                        <div class="mb-16"></div>
+
+                        <!-- Advanced Settings - Remove individual card background -->
+                        <div>
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-cogs text-white text-3xl flex items-center justify-center"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white">高级选项</h3>
+                            </div>
+
+                                <div class="space-y-4">
+                                    <label class="advanced-option active">
+                                        <input type="checkbox" id="stripMetadata" checked class="hidden">
+                                        <div class="option-content">
+                                            <div class="option-indicator">
+                                                <div class="option-checkbox"></div>
+                                            </div>
+                                            <div class="option-details">
+                                                <div class="option-text">
+                                                    <div class="option-title">移除元数据</div>
+                                                    <div class="option-desc">清理EXIF信息，保护隐私并减小文件体积</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <label class="advanced-option active">
+                                        <input type="checkbox" id="progressive" checked class="hidden">
+                                        <div class="option-content">
+                                            <div class="option-indicator">
+                                                <div class="option-checkbox"></div>
+                                            </div>
+                                            <div class="option-details">
+                                                <div class="option-text">
+                                                    <div class="option-title">渐进式加载</div>
+                                                    <div class="option-desc">优化网页加载体验，图片逐步清晰显示</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <!-- 调整尺寸放在最后 -->
+                                    <label class="advanced-option">
+                                        <input type="checkbox" id="resize" class="hidden">
+                                        <div class="option-content">
+                                            <div class="option-indicator">
+                                                <div class="option-checkbox"></div>
+                                            </div>
+                                            <div class="option-details">
+                                                <div class="option-text">
+                                                    <div class="option-title">调整尺寸</div>
+                                                    <div class="option-desc">自定义输出分辨率，精确控制图片大小</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <!-- Resize Options - Modern Design -->
+                                <div id="resizeOptions" class="hidden mt-10 pt-10">
+                                    <!-- Modern Section Header -->
+                                    <div class="mb-8 flex items-center">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                                            <i class="fas fa-expand-arrows-alt text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-2xl font-bold text-white mb-1">智能尺寸配置</h4>
+                                            <p class="text-gray-300 text-sm">自定义输出分辨率，精确控制图片尺寸</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Modern Input Grid -->
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                        <div class="dimension-input-card">
+                                            <div class="input-header">
+                                                <div class="input-icon">
+                                                    <i class="fas fa-arrows-alt-h"></i>
+                                                </div>
+                                                <label class="input-title">宽度</label>
+                                                <span class="input-unit">像素</span>
+                                            </div>
+                                            <input type="number" id="widthInput" placeholder="1920" class="dimension-input" min="100" max="4096">
+                                            <div class="slider-container">
+                                                <input type="range" id="widthSlider" class="dimension-slider" min="100" max="4096" value="1920">
+                                                <div class="slider-track">
+                                                    <div class="slider-progress"></div>
+                                                </div>
+                                            </div>
+                                            <div class="input-suggestion">推荐: 1920px (Full HD)</div>
+                                        </div>
+
+                                        <div class="dimension-input-card">
+                                            <div class="input-header">
+                                                <div class="input-icon">
+                                                    <i class="fas fa-arrows-alt-v"></i>
+                                                </div>
+                                                <label class="input-title">高度</label>
+                                                <span class="input-unit">像素</span>
+                                            </div>
+                                            <input type="number" id="heightInput" placeholder="1080" class="dimension-input" min="100" max="4096">
+                                            <div class="slider-container">
+                                                <input type="range" id="heightSlider" class="dimension-slider" min="100" max="4096" value="1080">
+                                                <div class="slider-track">
+                                                    <div class="slider-progress"></div>
+                                                </div>
+                                            </div>
+                                            <div class="input-suggestion">推荐: 1080px (Full HD)</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Modern Scale Mode Selector -->
+                                    <div class="scale-mode-card">
+                                        <div class="mode-header">
+                                            <div class="mode-icon">
+                                                <i class="fas fa-crop-alt"></i>
+                                            </div>
+                                            <div class="mode-title">
+                                                <h5 class="text-lg font-semibold text-white">缩放模式</h5>
+                                                <p class="text-gray-300 text-sm">选择图片的缩放处理方式</p>
+                                            </div>
+                                        </div>
+                                        <div class="mode-options">
+                                            <label class="mode-option">
+                                                <input type="radio" name="resizeMode" value="contain" checked class="hidden">
+                                                <div class="mode-card">
+                                                    <div class="mode-card-icon">
+                                                        <i class="fas fa-compress"></i>
+                                                    </div>
+                                                    <div class="mode-card-content">
+                                                        <h6 class="mode-card-title">等比例缩放</h6>
+                                                        <p class="mode-card-desc">保持原始比例，完整显示</p>
+                                                    </div>
+                                                </div>
+                                            </label>
+
+                                            <label class="mode-option">
+                                                <input type="radio" name="resizeMode" value="cover" class="hidden">
+                                                <div class="mode-card">
+                                                    <div class="mode-card-icon">
+                                                        <i class="fas fa-expand"></i>
+                                                    </div>
+                                                    <div class="mode-card-content">
+                                                        <h6 class="mode-card-title">填充裁剪</h6>
+                                                        <p class="mode-card-desc">填满目标尺寸，可能裁剪</p>
+                                                    </div>
+                                                </div>
+                                            </label>
+
+                                            <label class="mode-option">
+                                                <input type="radio" name="resizeMode" value="stretch" class="hidden">
+                                                <div class="mode-card">
+                                                    <div class="mode-card-icon">
+                                                        <i class="fas fa-arrows-alt"></i>
+                                                    </div>
+                                                    <div class="mode-card-content">
+                                                        <h6 class="mode-card-title">拉伸变形</h6>
+                                                        <p class="mode-card-desc">强制拉伸，可能变形</p>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 提示信息区域 -->
+                            <div class="mt-10 space-y-6">
+                                <!-- 调整说明 -->
+                                <div class="bg-gradient-to-br from-blue-500/10 to-purple-600/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center mr-3">
+                                            <i class="fas fa-info-circle text-white"></i>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-white">💡 调整说明</h4>
+                                    </div>
+                                    <div class="text-sm text-gray-200 space-y-3">
+                                        <div class="flex items-start">
+                                            <span class="text-blue-400 mr-2">•</span>
+                                            <p><strong>质量设置：</strong>更高质量=更好图像但文件更大，更低质量=更小文件但可能影响质量</p>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="text-purple-400 mr-2">•</span>
+                                            <p><strong>输出格式：</strong>WebP通常提供最佳压缩，PNG适合透明图片，JPEG适合照片</p>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="text-green-400 mr-2">•</span>
+                                            <p><strong>尺寸调整：</strong>可以缩小图片尺寸来进一步减小文件大小</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 性能提示 -->
+                                <div class="bg-gradient-to-br from-amber-500/10 to-orange-600/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center mr-3">
+                                            <i class="fas fa-rocket text-white"></i>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-white">🚀 性能提示</h4>
+                                    </div>
+                                    <div class="text-sm text-gray-200 space-y-2">
+                                        <div class="flex items-center">
+                                            <span class="text-amber-400 mr-2">•</span>
+                                            <p>批量处理多个图片时建议使用70-80%质量</p>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <span class="text-orange-400 mr-2">•</span>
+                                            <p>WebP格式通常比JPEG小25-35%</p>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <span class="text-yellow-400 mr-2">•</span>
+                                            <p>移除元数据可额外减少5-10%文件大小</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 自动保存提示 -->
+                                <div class="relative z-10 text-center">
+                                    <p class="text-sm text-blue-400 font-medium">
+                                        <i class="fas fa-save mr-1"></i>
+                                        所有设置将自动保存，下次使用时自动恢复
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+            </div>
+        </section>
+
+        <!-- Image Preview & Results -->
+        <section id="resultsSection" class="hidden mb-16" data-aos="fade-up">
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
+                <h2 class="text-2xl font-bold text-white mb-6 text-center">
+                    <i class="fas fa-chart-bar mr-2"></i>
+                    压缩结果
+                </h2>
+
+                <!-- Statistics -->
+                <div id="compressionStats" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                    <!-- Stats will be dynamically inserted here -->
+                </div>
+
+                <!-- Results Grid -->
+                <div id="comparisonGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Image cards will be dynamically inserted here -->
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="flex flex-wrap justify-center items-center gap-4 mt-8">
+                    <button id="downloadAllBtn" class="group relative px-5 py-3 bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-bold text-sm rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/25 focus:outline-none focus:ring-4 focus:ring-emerald-500/50">
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-download mr-2 text-lg group-hover:animate-bounce"></i>
+                            下载所有
+                            <span class="ml-1 px-1.5 py-0.5 bg-white/20 rounded text-xs font-semibold">批量</span>
+                        </span>
+                        <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                    </button>
+                    <button id="compressAgainBtn" class="group relative px-5 py-3 bg-gradient-to-r from-purple-500 via-purple-600 to-indigo-600 text-white font-bold text-sm rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-purple-500/25 focus:outline-none focus:ring-4 focus:ring-purple-500/50">
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-redo mr-2 text-lg group-hover:animate-spin"></i>
+                            重新压缩
+                            <span class="ml-1 px-1.5 py-0.5 bg-white/20 rounded text-xs font-semibold">优化</span>
+                        </span>
+                        <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-400 to-indigo-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                    </button>
+                    <button id="clearAllImagesBtn" class="group relative px-5 py-3 bg-gradient-to-r from-red-500 via-red-600 to-pink-600 text-white font-bold text-sm rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-red-500/25 focus:outline-none focus:ring-4 focus:ring-red-500/50 border border-red-400/30">
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-trash-alt mr-2 text-lg group-hover:animate-pulse"></i>
+                            清空所有
+                            <span class="ml-1 px-1.5 py-0.5 bg-white/20 rounded text-xs font-semibold">移除</span>
+                        </span>
+                        <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-red-400 to-pink-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Bar -->
+        <div id="progressSection" class="hidden">
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-white font-semibold">正在处理...</span>
+                    <span id="progressText" class="text-gray-300">0/0</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
+                    <div id="progressFill" class="bg-gradient-to-r from-blue-500 to-purple-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div id="currentFile" class="text-center text-gray-300 mt-3 text-sm"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white/5 backdrop-blur-md border-t border-white/20 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center text-gray-400">
+                <p>© 2025 ImageCompressor Pro. 智能图片压缩，轻松高效</p>
+                <div class="flex justify-center space-x-6 mt-4">
+                    <button onclick="app.showAbout()" class="text-gray-300 hover:text-white transition-colors px-3 py-1 rounded-lg hover:bg-white/10 font-medium">关于我们</button>
+                    <button onclick="app.showHelp()" class="text-gray-300 hover:text-white transition-colors px-3 py-1 rounded-lg hover:bg-white/10 font-medium">使用说明</button>
+                    <button onclick="app.showPrivacy()" class="text-gray-300 hover:text-white transition-colors px-3 py-1 rounded-lg hover:bg-white/10 font-medium">隐私政策</button>
+                    <button onclick="app.showContact()" class="text-gray-300 hover:text-white transition-colors px-3 py-1 rounded-lg hover:bg-white/10 font-medium">联系我们</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+        <!-- 图片放大弹窗模态框 -->
+        <div id="imageModal" class="fixed inset-0 bg-gradient-to-br from-slate-900/95 via-purple-900/90 to-slate-900/95 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="relative max-w-7xl w-full max-h-[95vh] overflow-auto transform scale-95 transition-transform duration-300">
+                    <!-- 关闭按钮 -->
+                    <button id="closeModalBtn" class="absolute top-4 right-4 z-10 text-white/80 hover:text-white text-3xl leading-none focus:outline-none bg-gradient-to-br from-slate-700/80 to-gray-800/80 backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center transition-all duration-300 hover:scale-110 border border-white/20">
+                        <i class="fas fa-times"></i>
+                    </button>
+
+                    <!-- 图片展示 -->
+                    <div class="flex items-center justify-center min-h-[400px]">
+                        <img id="modalImage" src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Modern Modal Dialog -->
+    <div id="modalOverlay" class="fixed inset-0 z-50 hidden">
+        <!-- 背景遮罩 -->
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+
+        <!-- 弹窗容器 -->
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div id="modalContent" class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-300 scale-95 opacity-0">
+
+                <!-- 渐变顶部装饰条 -->
+                <div class="h-2 bg-gradient-to-r from-violet-500 via-purple-500 to-pink-500"></div>
+
+                <!-- 弹窗头部 -->
+                <div class="relative bg-gradient-to-br from-slate-50 to-white px-6 py-4 border-b border-slate-100">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div id="modalIcon" class="w-10 h-10 bg-gradient-to-br from-violet-500 to-purple-600 rounded-xl flex items-center justify-center text-white">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div>
+                                <h2 id="modalTitle" class="text-xl font-bold text-slate-800">标题</h2>
+                                <p id="modalSubtitle" class="text-sm text-slate-500">详情信息</p>
+                            </div>
+                        </div>
+
+                        <!-- 关闭按钮 -->
+                        <button id="modalClose" class="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200">
+                            <i class="fas fa-times text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 弹窗主体 -->
+                <div class="bg-white px-6 py-5 max-h-[60vh] overflow-y-auto">
+                    <div id="modalBody" class="prose prose-slate max-w-none">
+                        <!-- 内容将动态插入这里 -->
+                    </div>
+                </div>
+
+                <!-- 弹窗底部 -->
+                <div class="bg-gradient-to-br from-slate-50 to-white px-6 py-4 border-t border-slate-100">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-slate-500">
+                            <i class="fas fa-shield-alt text-green-500 mr-1"></i>
+                            安全可靠的应用
+                        </div>
+                        <button id="modalConfirm" class="px-5 py-2 bg-gradient-to-r from-violet-500 to-purple-600 text-white text-sm font-medium rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105">
+                            知道了
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="modern-script.js?v=1734568899"></script>
+</body>
+</html>

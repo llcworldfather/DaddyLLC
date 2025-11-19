@@ -1,0 +1,6 @@
+<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100%" height="100%" fill="#ff4444"/>
+        <text x="50%" y="50%" text-anchor="middle" dy=".3em" fill="white" font-size="10">
+            small-red
+        </text>
+    </svg>
